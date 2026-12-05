@@ -525,7 +525,3 @@ The datasets used in the evaluation are not included in this repository. They ar
 ## 🤝 Contributing
 
 Feel free to open issues or submit pull requests to improve the tool!
-
-<div align="center">
-  <sub>Built with ❤️ for the NLP community</sub>
-</div>

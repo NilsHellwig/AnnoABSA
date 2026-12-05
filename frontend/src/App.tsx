@@ -2071,21 +2071,6 @@ function App() {
           </div>
         )}
       </div>
-
-      {/* Footer with Contact Info */}
-      {/* <footer className="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-4 px-6">
-        <div className="max-w-4xl mx-auto text-center text-sm text-gray-600 dark:text-gray-400">
-          <div className="flex items-center justify-center gap-2">
-            <span>Built with ❤️ for the NLP community by</span>
-            <a
-              href="mailto:Nils-Constantin.Hellwig@ur.de"
-              className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors duration-200"
-            >
-              Nils-Constantin.Hellwig@ur.de
-            </a>
-          </div>
-        </div>
-      </footer> */}
     </div>
   );
 }
