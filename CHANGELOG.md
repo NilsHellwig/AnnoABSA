@@ -4,6 +4,31 @@ All notable changes to AnnoABSA are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 The current version is defined in [`version.py`](version.py) and shown by `annoabsa --version`, the `/version` endpoint and the web interface header.
 
+## [1.2.0] - 2026-12-18
+
+### Changed
+
+- The web interface code is split into components: `App.tsx` (previously about 2,100 lines) now only composes them. Backend access is in `api.ts`, state shared with the backend (settings, current item, navigation, saving, timing, AI suggestions) in the hook `useAnnotationSession`, and pure logic in `lib/` (`phrases.ts`, `annotations.ts`, `colors.ts`). Components: `Header`, `Navigation`, `ErrorBanner`, `GuidelinesCard`, `TextCard`, `HighlightedText`, `AddAspectForm`, `AnnotationList`, `SaveButtons`, `PhrasePopup` and `PhraseSelector`. The three copies of the phrase selection logic (aspect term, opinion term, single field) are now a single one.
+- TypeScript is checked in strict mode. Unused code and types were removed (e.g. `mixColors`, unused colour classes, `App.css`).
+- The phrase popup has the same layout whether it shows one or both phrase fields. Escape closes it.
+- Errors of AI predictions are shown in the interface instead of only in the browser console.
+
+### Fixed
+
+- With `enable_pre_prediction`, the AI suggestions for the first item after opening the interface were lost: the item was loaded twice at startup and the second load replaced them. The interface now loads settings and item once.
+- AI suggestions were saved with empty values for elements that are not annotated (e.g. `"aspect_term": ""` and `"opinion_term": ""` for ACD) and with positions of such elements. Only the annotated elements are saved now.
+- Suggestions arriving while the annotator edits the list no longer overwrite those edits, and identical suggestions within one response are added only once.
+- Editing a loaded tuple (e.g. changing its category) changed the stored copy that the timing feature (`store_time`) compares with, so such edits were recorded as `"change": false`.
+- Opening the phrase popup for a saved tuple pre-selects its stored position instead of the first occurrence of the phrase in the text.
+- Clicking the text with aspect and opinion term enabled opened an empty popup; it now pre-selects the phrases of the "Add aspect" form like the form's fields do.
+- Pressing Enter in the phrase popup saved an incomplete selection; a selection that is empty after cleaning can no longer be saved.
+- Without `auto_clean_phrases`, whitespace was trimmed from the phrase but not from its saved positions.
+- Typographic quotes (‘ ’ “ ”) count as punctuation for token snapping and phrase cleaning.
+
+### Added
+
+- End-to-end tests for phrase selection (aspect and opinion term, implicit terms, editing, punctuation cleaning) and AI suggestions (`frontend/e2e/phrases.spec.ts`).
+
 ## [1.1.0] - 2026-10-23
 
 ### Security
@@ -38,5 +63,6 @@ The current version is defined in [`version.py`](version.py) and shown by `annoa
 
 - Version described in the LREC 2026 paper.
 
+[1.2.0]: https://github.com/NilsHellwig/AnnoABSA/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/NilsHellwig/AnnoABSA/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/NilsHellwig/AnnoABSA/releases/tag/v1.0.0

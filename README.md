@@ -284,6 +284,23 @@ npm run typecheck
 npm run format:check                # npm run format to apply Prettier
 ```
 
+### Frontend code
+
+```
+frontend/src/
+├── App.tsx                  # composes the page; form and popup state
+├── api.ts                   # requests to the backend
+├── types.ts                 # tuples, settings, items
+├── hooks/
+│   ├── useAnnotationSession.ts  # settings, current item, navigation, saving, timing, AI suggestions
+│   └── useDarkMode.ts
+├── lib/                     # pure logic, no React
+│   ├── phrases.ts           # token snapping, phrase cleaning, selection
+│   ├── annotations.ts       # adding, duplicating, AI suggestions, stored format
+│   └── colors.ts            # annotation colours and highlighting
+└── components/              # Header, Navigation, TextCard, AddAspectForm, AnnotationList, PhrasePopup, ...
+```
+
 ---
 
 ## 📊 Data Format
